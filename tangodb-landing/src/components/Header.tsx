@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { CRM_LOGIN_URL, CRM_REGISTER_URL } from "../config";
+import { ANDROID_DOWNLOAD_PATH, CRM_LOGIN_URL, CRM_REGISTER_URL } from "../config";
 import type { Locale } from "../i18n";
 import { LANDING_EVENTS, onLandingCtaClick } from "../lib/landingAnalytics";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -30,6 +30,12 @@ export function Header({ locale, onLocaleChange, t }: Props) {
             onClick={onLandingCtaClick(LANDING_EVENTS.CTA_DEMO, locale)}
           >
             {t("nav.demo")}
+          </a>
+          <a
+            href={ANDROID_DOWNLOAD_PATH}
+            className="text-sm text-slate-600 hover:text-indigo-600 transition-colors"
+          >
+            {t("nav.androidDownload")}
           </a>
           <LocaleSwitcher locale={locale} onChange={onLocaleChange} />
           <a
@@ -96,6 +102,13 @@ export function Header({ locale, onLocaleChange, t }: Props) {
               }}
             >
               {t("nav.demo")}
+            </a>
+            <a
+              href={ANDROID_DOWNLOAD_PATH}
+              className="block text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
+              onClick={() => setOpen(false)}
+            >
+              {t("nav.androidDownload")}
             </a>
             <LocaleSwitcher locale={locale} onChange={onLocaleChange} />
           </div>

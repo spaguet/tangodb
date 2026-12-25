@@ -1,5 +1,11 @@
 import { ArrowRight, Mail, Send } from "lucide-react";
-import { CONTACTS, CRM_REGISTER_URL, PRIVACY_PATH, getTelegramSetupUrl } from "../config";
+import {
+  ANDROID_DOWNLOAD_PATH,
+  CONTACTS,
+  CRM_REGISTER_URL,
+  PRIVACY_PATH,
+  getTelegramSetupUrl,
+} from "../config";
 import type { Locale } from "../i18n";
 import { LANDING_EVENTS, onLandingCtaClick } from "../lib/landingAnalytics";
 
@@ -16,6 +22,7 @@ const NAV_LINKS = [
   { key: "footer.nav.demo" as const, href: "#demo" },
   { key: "footer.nav.crmSections" as const, href: "#crm-sections" },
   { key: "footer.nav.faq" as const, href: "#faq" },
+  { key: "footer.nav.androidDownload" as const, href: ANDROID_DOWNLOAD_PATH },
 ];
 
 export function Footer({ locale, t }: Props) {
