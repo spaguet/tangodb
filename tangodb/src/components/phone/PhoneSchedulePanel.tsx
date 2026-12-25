@@ -481,18 +481,19 @@ export default function PhoneSchedulePanel() {
                 return <div key={`empty-${idx}`} className="bg-white min-h-[52px]" />;
               }
               const isSelected = cell.date === selectedDate;
+              const dayColor = isSelected ? "#ffffff" : cell.isToday ? "#2f3778" : "#1e293b";
+              const dayBg = isSelected ? "#5663d6" : cell.isToday ? "#e8ecff" : "#ffffff";
               return (
                 <button
                   key={cell.date}
                   type="button"
                   onClick={() => setSelectedDate(cell.date!)}
-                  className={`bg-white min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
-                    isSelected
-                      ? "bg-indigo-600 text-white ring-2 ring-indigo-600 ring-inset"
-                      : cell.isToday
-                        ? "text-indigo-700 bg-indigo-50/80"
-                        : "text-slate-700 hover:bg-slate-50"
-                  }`}
+                  className="min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-xs font-semibold cursor-pointer touch-manipulation appearance-none border-0"
+                  style={{
+                    backgroundColor: dayBg,
+                    color: dayColor,
+                    WebkitTextFillColor: dayColor,
+                  }}
                 >
                   <span>{cell.day}</span>
                   {(cell.hasGroup || cell.hasPersonal) && !isSelected ? (

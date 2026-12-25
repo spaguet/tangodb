@@ -33,11 +33,11 @@ export const ANDROID_DOWNLOAD_PATH = "/download";
  * Must match the file at `url` (name, SHA-256, size). Bump after `release:crm-android` + upload to Pages.
  */
 export const CRM_APK_DOWNLOAD = {
-  version: "2.13.14",
-  date: "2026-11-05",
-  sizeBytes: 4605622,
-  sha256: "e8593987a2f1b09fb3ecda6ab627a243610176b63d95d764c52e8d845638684e",
-  url: "https://spaguet.github.io/android/tangodb-crm-2.13.14.apk",
+  version: "2.13.15",
+  date: "2026-12-25",
+  sizeBytes: 4522386,
+  sha256: "06cf98d7990d00ec013c2d228ef4db9bfaecca33b2f095ce3d800a9b71a6c3d0",
+  url: "https://spaguet.github.io/android/tangodb-crm-2.13.15.apk",
 } as const;
 
 export const CONTACTS = {

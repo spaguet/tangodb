@@ -1,3 +1,5 @@
+2026-12-25 — fix(crm) **2.13.15** / versionCode **14**: в «Продажа абонемента» убраны поле «Лист ожидания» и кнопка постановки в очередь; в APK календарь «Расписание» показывает число текущей даты (раньше ячейка была белой); иконка приложения — логотип TDB. `release-crm-android.mjs` берёт origin обновлений из `.env.production.local` после загрузки env (`https://spaguet.github.io`). Удалены студии `3b5d3abe-32b8-45ff-8782-79ba791cdeda` (Demo Organization) и `a9bff568-c50a-4abf-b70f-19f792966b36` (Miami Studio).
+
 2026-11-05 — release(android) **2.13.14** / versionCode **13**: APK + подписанная OTA-пачка экранов на `spaguet.github.io`; лендинг `/download` — **2.13.14**, SHA-256 и размер.
 
 2026-11-05 — fix(landing): `/download` — версия и ссылка снова **2.13.13** (единственный APK на `spaguet.github.io`); убрана путаница «на странице 2.13.14, файл 2.13.13».

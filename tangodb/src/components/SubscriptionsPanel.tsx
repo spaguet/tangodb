@@ -66,7 +66,6 @@ import {
   formatGroupOccupancy,
 } from "../lib/groupCapacity";
 import { buildCapacityByGroupId, useGroupCapacitySnapshot } from "../hooks/useGroupCapacity";
-import { useAddGroupWaitlistEntry } from "../hooks/useGroupWaitlist";
 import GroupCapacityOverrideDialog from "./groups/GroupCapacityOverrideDialog";
 import GroupSpotNotificationBanner from "./groups/GroupSpotNotificationBanner";
 import GroupWaitlistPanel from "./groups/GroupWaitlistPanel";
@@ -373,7 +372,6 @@ export default function SubscriptionsPanel({
     [canAccessPanel, closeSellFlowOverlays]
   );
 
-  const addWaitlistEntry = useAddGroupWaitlistEntry();
   const canOverrideCapacity = role === "owner" || role === "director";
 
   const resetSellForm = () => {
@@ -634,27 +632,6 @@ export default function SubscriptionsPanel({
     }
     toast(t("subscriptions.success.sold"), "success");
     resetSellForm();
-  };
-
-  const handleAddToWaitlist = async () => {
-    if (!client1Id || selectedGroupIds.length === 0) {
-      toast(t("subscriptions.error.selectGroups"), "error");
-      return;
-    }
-    if (selectedGroupIds.length !== 1) {
-      toast(t("groupWaitlist.error.singleGroup"), "error");
-      return;
-    }
-
-    const res = await addWaitlistEntry.mutateAsync({
-      classId: selectedGroupIds[0]!,
-      clientId: client1Id,
-    });
-    if (!res.success) {
-      toast(resolveMutationError(res.error, "groupWaitlist.error.addFailed", t), "error");
-      return;
-    }
-    toast(t("groupWaitlist.success.added"), "success");
   };
 
   const handleCheckout = async () => {
@@ -1767,17 +1744,8 @@ export default function SubscriptionsPanel({
             {capacityConflict && (
               <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-3 space-y-2 panel-form-full-row-md">
                 <p className="text-sm text-amber-900 font-semibold">{t("subscriptions.error.groupCapacityExceeded")}</p>
-                <p className="text-xs text-amber-800 leading-relaxed">{t("groupWaitlist.suggestQueue")}</p>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => void handleAddToWaitlist()}
-                    disabled={addWaitlistEntry.isPending || !client1Id}
-                    className={`${btnAddCls} disabled:opacity-60`}
-                  >
-                    {addWaitlistEntry.isPending ? t("common.saving") : t("groupWaitlist.addToQueue")}
-                  </button>
-                  {canOverrideCapacity && (
+                {canOverrideCapacity && (
+                  <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => setOverrideDialogOpen(true)}
@@ -1785,18 +1753,8 @@ export default function SubscriptionsPanel({
                     >
                       {t("groupCapacity.override.action")}
                     </button>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {selectedGroupIds.length === 1 && (
-              <div className="panel-form-full-row-md">
-                <GroupWaitlistPanel
-                  classId={selectedGroupIds[0]!}
-                  canManage={canManageWaitlist}
-                  toast={toast}
-                />
+                  </div>
+                )}
               </div>
             )}
 

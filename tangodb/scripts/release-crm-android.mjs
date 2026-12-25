@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outRoot = join(root, "dist-crm-release");
-const updateOrigin = process.env.VITE_CRM_APK_UPDATE_ORIGIN?.trim() || "https://updates.tangodb.app";
+let updateOrigin = process.env.VITE_CRM_APK_UPDATE_ORIGIN?.trim() || "https://spaguet.github.io";
 
 function loadEnvLocal() {
   const path = join(root, ".env.local");
@@ -89,6 +89,7 @@ function loadProductionReleaseEnv() {
 }
 
 loadProductionReleaseEnv();
+updateOrigin = process.env.VITE_CRM_APK_UPDATE_ORIGIN?.trim() || "https://spaguet.github.io";
 
 function assertReleaseSupabaseUrl() {
   const url = process.env.VITE_SUPABASE_URL?.trim() ?? "";
